@@ -1,0 +1,45 @@
+name: Fasterboard
+options:
+  bundleIdPrefix: com.autosend
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Fasterboard:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: FasterboardKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autosend.fasterboard
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Fasterboard
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  FasterboardKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autosend.fasterboard.keyboard
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Fasterboard
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: false
